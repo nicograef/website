@@ -16,7 +16,9 @@ ErrorDocument 404 /404.php
     RewriteRule ^sitemap\.xml$ /sitemap.php [L]
 
     # Block direct access to .php files — only pretty routes are public
+    # REDIRECT_STATUS is set on the ErrorDocument redirect, which must reach 404.php.
     RewriteCond %{IS_SUBREQ} false
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
     RewriteCond %{THE_REQUEST} \s/+[^\s]+\.php[\s?]
     RewriteRule \.php$ - [R=404,L]
 </IfModule>
