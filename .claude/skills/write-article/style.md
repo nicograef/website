@@ -70,11 +70,11 @@ Workflow-Artikel (`workflow-ki-coding-agents.md`).
 ### Hands-on & Praxisbezug
 
 - Ein konkretes Beispiel macht Konzepte greifbar (siehe Workflow Schritt 3).
-  jotti ist eine mögliche Quelle dafür, generische Beispiele (CRM, Warenkorb,
+  jotti ist eine mögliche Quelle dafür. Generische Beispiele (CRM, Warenkorb,
   Bank) sind gleichwertig; alle jotti-Aussagen sind durch reale Dateien im
   Repo belegt.
 - **Anti-Pitch:** Kein Artikel endet mit einem Produkt-Absatz. Keine CTAs
-  („Sieh dir den Code an“, „findest du auf…“), kein source-available/
+  („Sieh dir den Code an“, „findest du auf…“). Kein source-available/
   KassenSichV-Boilerplate am Artikelende, außer das Thema selbst verlangt es
   (Erfahrungs-Artikel mit jotti als Gegenstand). Falls jotti erwähnt wird,
   bleibt es inline als Konzept-Illustration; die Wording-Regeln aus Schritt 3
@@ -84,13 +84,16 @@ Workflow-Artikel (`workflow-ki-coding-agents.md`).
 ### Visuals: ASCII-Art, Terminal-Sessions & Fake-Screenshots
 
 Gemäßigt eingesetzte Text-Visuals machen Artikel greifbarer. Es gibt keine
-feste Obergrenze — aber jedes Visual muss den **Mehrwert-Test** bestehen:
-Es zeigt Struktur, Ablauf oder Look-and-feel, die Prosa nicht transportieren
-kann. Im Zweifel weglassen; „Fließtext bevorzugt“ gilt weiter.
+feste Obergrenze, aber jedes Visual muss den **Mehrwert-Test** bestehen.
 
-Ein gutes Visual besteht aus drei Teilen: ein Satz davor, der sagt, was
-gleich zu sehen ist; der Block selbst; danach ein Bezug auf ein Detail aus
-dem Block.
+Der Test: Es zeigt Struktur, Ablauf oder Look-and-feel, die Prosa nicht
+transportieren kann. Im Zweifel weglassen; „Fließtext bevorzugt“ gilt weiter.
+
+Ein gutes Visual besteht aus drei Teilen:
+
+1. ein Satz davor, der sagt, was gleich zu sehen ist;
+2. der Block selbst;
+3. danach ein Bezug auf ein Detail aus dem Block.
 
 **Formen:**
 
@@ -151,11 +154,11 @@ Werkzeug-Ausgaben eingerückt, Gekürztes mit `…`.
 - **"Was ist X?" articles** (overview): Define the concept, give a short
   example, list advantages and disadvantages. Keep it concise.
 - **"X am Beispiel Y erklärt" articles** (deep dive): Start with the
-  traditional approach (e.g. CRUD), show its limitations, then introduce the
+  traditional approach (e.g. CRUD) and show its limitations. Then introduce the
   new approach with a worked example. Include code, tables, and step-by-step
   walkthroughs.
-- **Disclaimer pattern**: If the topic could be over-applied, add a
-  disclaimer early: `> **Disclaimer:** X hat, wie alles, seine Vor- und
+- **Disclaimer pattern**: If the topic could be over-applied, add an early
+  disclaimer. Example: `> **Disclaimer:** X hat, wie alles, seine Vor- und
   Nachteile …`
 - **Problem-first Hook** — Jeder Artikel beginnt mit einem konkreten Problem
   oder Pain Point, nicht mit einer Definition. Beispiel: Statt "Event Sourcing
@@ -163,8 +166,8 @@ Werkzeug-Ausgaben eingerückt, Gekürztes mit `…`.
   dass etwas schiefgelaufen ist, aber du kannst nicht mehr nachvollziehen,
   wann und warum."
 - **Zwischenfazit** _(nur Deep Dive)_ — Jede `##`-Sektion endet mit einem
-  Übergangssatz, der das Gelernte kurz zusammenfasst und auf die nächste
-  Sektion hinleitet. Beispiel: "Damit hast du gesehen, wie Events gespeichert
+  Übergangssatz. Er fasst das Gelernte kurz zusammen und leitet zur nächsten
+  Sektion über. Beispiel: "Damit hast du gesehen, wie Events gespeichert
   werden. Als Nächstes schauen wir uns an, wie man den aktuellen Zustand
   daraus rekonstruiert."
 - **Pattern-Artikel** _(dritter Artikel-Typ)_ — Neben "Was ist X?" und Deep

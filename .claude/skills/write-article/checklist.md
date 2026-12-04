@@ -40,6 +40,5 @@ existing 4-space indentation.
 After completing the above, remind the user:
 
 - [ ] Verify the article renders correctly with the dev server
-      (`php -S 0.0.0.0:8080 -t public router.php`) — especially any
-      ASCII-Art blocks (no syntax coloring, no horizontal scrolling on
-      mobile width).
+      (`php -S 0.0.0.0:8080 -t public router.php`). Check ASCII-Art blocks
+      especially: no syntax coloring, no horizontal scrolling on mobile width.

@@ -20,7 +20,7 @@ ifeq ($(PHP_IN_DOCKER),1)
 PHP_RUN := docker run --rm --user "$$(id -u):$$(id -g)" -v "$(CURDIR):/app" -w /app $(PHP_IMAGE)
 endif
 
-.PHONY: lint stan smoke check
+.PHONY: lint stan smoke docs check
 
 lint:          ## Syntax-lint all user PHP files (local PHP or php:8.3-cli)
 	$(PHP_RUN) sh -c "find public router.php -name '*.php' -not -path 'public/vendor/*' -print0 \
@@ -37,7 +37,16 @@ stan: $(PHPSTAN)  ## Run PHPStan static analysis
 smoke:         ## Boot the dev server and smoke-test every pretty-URL route
 	$(PHP_RUN) bash tests/smoke.sh
 
-check: lint stan smoke  ## Run the full CI quality gate (lint + PHPStan + smoke)
+check: lint stan smoke docs  ## Run the full quality gate (lint + PHPStan + smoke + docs)
+
+# Site content in public/content/ is German prose, not docs, so the scan names its files.
+DOCS := AGENTS.md README.md UBIQUITOUS_LANGUAGE.md $(wildcard .claude/skills/write-article/*.md)
+HANDBOOK ?= $(HOME)/r/handbook
+
+docs:          ## Check the docs' prose caps (needs a handbook clone at HANDBOOK; CI skips it)
+	@if [ -x "$(HANDBOOK)/plugin/scripts/check-docs.sh" ]; then \
+	  "$(HANDBOOK)/plugin/scripts/check-docs.sh" $(DOCS); \
+	else echo "docs: no handbook clone at $(HANDBOOK); docs scan skipped"; fi
 
 .PHONY: push-gate hooks
 

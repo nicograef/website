@@ -22,9 +22,10 @@ synthesize the content into a **Recherche-Protokoll**.
 5. **Praxisbeispiel** — filled in Step 3 (see below).
 
 **Session-Notizen / Entwurf:** If the user also provided prior session notes
-or a draft, integrate them into the Recherche-Protokoll — treat them as an
-additional source and note any differences or gaps compared to the fetched
-URLs.
+or a draft, integrate them into the Recherche-Protokoll.
+
+Treat them as an additional source and note any differences or gaps compared
+to the fetched URLs.
 
 **Bestehende Artikel prüfen:** Vor dem Weitergehen die vorhandenen Artikel
 in `public/content/articles/` scannen. Wenn ein Teilthema bereits einen eigenen
@@ -36,12 +37,13 @@ section first.
 ### 3. Praxisbeispiel wählen
 
 Ein konkretes Beispiel macht das Konzept greifbar. Wähle das Beispiel, das
-das Konzept am klarsten illustriert. Generische Beispiele (CRM, Warenkorb,
-Bankkonto) sind dafür gleichwertig zu jotti — kein Beispiel ist bevorzugt,
-allein der Erklärwert entscheidet.
+das Konzept am klarsten illustriert.
+
+Generische Beispiele (CRM, Warenkorb, Bankkonto) sind dafür gleichwertig zu
+jotti — kein Beispiel ist bevorzugt, allein der Erklärwert entscheidet.
 
 **jotti als Option:** Nicos eigenes Produkt **jotti** (`~/r/jotti`) darf als
-Beispiel dienen, aber nur, wenn es ein Konzept konkret illustriert (nicht als
+Beispiel dienen. Bedingung: Es illustriert ein Konzept konkret (nicht als
 Selbstzweck). Regeln, falls du jotti verwendest:
 
 - **Maximal eine jotti-Passage pro Artikel.** Nicht das ganze Repo
@@ -73,18 +75,22 @@ Regeln für jede jotti-Aussage:
   (nie „Open Source“), „ausgelegt auf die <abbr>KassenSichV</abbr>“ (nie
   „konform“). Diese Regeln sind konditional — sie sind kein Anlass, jotti zu
   erwähnen.
-- **Kein Bezug erzwingen.** Wenn das Thema keinen echten jotti-Bezug hat oder
-  ein generisches Beispiel klarer ist, diesen Schritt mit einem Begründungssatz
-  im Protokoll überspringen.
+- **Kein Bezug erzwingen.** Fehlt ein echter jotti-Bezug oder ist ein
+  generisches Beispiel klarer, diesen Schritt überspringen. Ein Begründungssatz
+  im Protokoll nennt den Grund.
 
-Fill in Recherche-Protokoll item 5 with 1–2 candidates (jotti oder generisch),
-each with: (a) was das Beispiel zeigt, (b) Belege (bei jotti: Datei-/
-Verzeichnispfade), (c) vorgeschlagene Darstellungsform (Prosa, Verzeichnisbaum,
-simulierte CLI-Session, Tabelle — see Style Guide, Visuals).
+Fill in Recherche-Protokoll item 5 with 1–2 candidates (jotti oder generisch).
+Each candidate names:
+
+- (a) was das Beispiel zeigt;
+- (b) Belege (bei jotti: Datei-/Verzeichnispfade);
+- (c) vorgeschlagene Darstellungsform (Prosa, Verzeichnisbaum, simulierte
+  CLI-Session, Tabelle — see Style Guide, Visuals).
 
 Then present the complete Recherche-Protokoll and ask:
+
 *"Sollen wir mit diesen Erkenntnissen, [empfohlenem Titel] und
-[Praxisbeispiel] fortfahren, oder möchtest du Titel, Artikeltyp,
+[Praxisbeispiel] fortfahren? Oder möchtest du Titel, Artikeltyp,
 Terminologie oder Beispiel anpassen?"*
 
 Do not proceed to Step 4 until the user confirms.

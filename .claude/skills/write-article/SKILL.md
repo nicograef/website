@@ -26,16 +26,16 @@ Accept the following inputs from the user — all may be provided at once:
 - **Session-Notizen / Entwurf** (optional) — prior research, outlines, or
   session context (e.g. a conversation with an AI assistant)
 
-**Rewrite eines bestehenden Artikels:** Wenn der Auftrag ist, einen
-vorhandenen Artikel zu überarbeiten, die alte Version als zusätzliche Quelle
-lesen (Datei oder `git show <ref>:<path>`). Stärken und Schwächen der alten
-Version identifizieren und im Recherche-Protokoll (Schritt 2) dokumentieren.
+**Rewrite eines bestehenden Artikels:** Bei einer Überarbeitung die alte Version
+als zusätzliche Quelle lesen (Datei oder `git show <ref>:<path>`). Stärken und
+Schwächen der alten Version im Recherche-Protokoll (Schritt 2) dokumentieren.
 
-**Wenn keine URLs angegeben wurden:** Perform a web search for 3–5
-authoritative sources on the topic (official documentation, well-known DDD /
-architecture references, high-quality blog posts). Present each candidate with
-its URL and a one-sentence description of its content focus. Ask the user to
-confirm which sources to fetch before proceeding to Step 2.
+**Wenn keine URLs angegeben wurden:** Search the web for 3–5 authoritative
+sources. Good ones are official documentation, well-known DDD / architecture
+references and high-quality blog posts.
+
+Present each candidate with its URL and a one-sentence description of its
+content focus. Ask the user which sources to fetch before Step 2.
 
 ### 2. Web Research
 
@@ -48,19 +48,19 @@ Continue in `research.md`: example rules, jotti entry points, the Step 4 gate.
 ### 4. Create an outline
 
 Based on the Recherche-Protokoll from Steps 2–3, present the proposed article
-structure as a numbered heading list. Include a one-sentence summary per
-section. Mark where the jotti-Praxisbeispiel lands and list any planned
-visuals (form + which insight each one carries that prose cannot). Ask the
-user to confirm or adjust before writing.
+structure as a numbered heading list. Add a one-sentence summary per section.
 
-> **Pattern-Artikel:** Folgt der Outline dem Pattern-Artikel-Typ, muss sie
-> der Pflicht-Struktur aus `style.md` folgen: Einleitung: Das Problem →
+Mark where the jotti-Praxisbeispiel lands and list planned visuals (form + the
+insight each carries that prose cannot). Ask the user to confirm or adjust
+before writing.
+
+> **Pattern-Artikel:** Folgt die Outline dem Pattern-Artikel-Typ, gilt die
+> Pflicht-Struktur aus `style.md`. Sie lautet: Einleitung: Das Problem →
 > Das Pattern → Praxisbeispiel → Wann lohnt sich das? → Fazit.
 
-**Konzept-Dichte-Check:** Zähle die neuen Fachbegriffe, die in der Outline
-eingeführt und erklärt werden sollen. Sind es mehr als 2–3, ist der Artikel
-zu breit. Entscheidung: Begriffe in eigene Artikel auslagern oder im
-Artikel nur erwähnen ohne Erklärung.
+**Konzept-Dichte-Check:** Zähle die neuen Fachbegriffe, die die Outline
+einführen und erklären soll. Sind es mehr als 2–3, ist der Artikel zu breit.
+Dann Begriffe in eigene Artikel auslagern oder nur ohne Erklärung erwähnen.
 
 ### 5. Write the article
 
@@ -120,7 +120,7 @@ Open `checklist.md` after the self-review: SEO description, `articles.json`, ren
 - **Substanzschutz.** Der Artikel erklärt sein Konzept vollständig auch ohne
   jotti — die Theorie steht auf eigenen Füßen, jotti illustriert nur. Beim
   Überarbeiten eines bestehenden Artikels dürfen ganze Sektionen nur mit
-  expliziter Freigabe des Users entfernt werden; Straffen und Umschreiben ist
+  expliziter Freigabe des Users entfernt werden. Straffen und Umschreiben ist
   frei, aber Substanz nicht kommentarlos streichen.
 - **Follow existing patterns exactly.** When in doubt, match what the existing
   articles do.
