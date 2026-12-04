@@ -20,7 +20,9 @@ ifeq ($(PHP_IN_DOCKER),1)
 PHP_RUN := docker run --rm --user "$$(id -u):$$(id -g)" -v "$(CURDIR):/app" -w /app $(PHP_IMAGE)
 endif
 
-.PHONY: lint stan smoke docs check
+ACTIONLINT_IMAGE := rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+
+.PHONY: lint stan smoke docs check check-ci
 
 lint:          ## Syntax-lint all user PHP files (local PHP or php:8.3-cli)
 	$(PHP_RUN) sh -c "find public router.php -name '*.php' -not -path 'public/vendor/*' -print0 \
@@ -36,6 +38,9 @@ stan: $(PHPSTAN)  ## Run PHPStan static analysis
 
 smoke:         ## Boot the dev server and smoke-test every pretty-URL route
 	$(PHP_RUN) bash tests/smoke.sh
+
+check-ci:      ## Run actionlint over .github/workflows (needs Docker; CI's workflows job)
+	docker run --rm --network none --user "$$(id -u):$$(id -g)" -v "$(CURDIR):/repo:ro" -w /repo $(ACTIONLINT_IMAGE) -color
 
 check: lint stan smoke docs  ## Run the full quality gate (lint + PHPStan + smoke + docs)
 
