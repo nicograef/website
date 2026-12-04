@@ -6,7 +6,7 @@ Personal portfolio and blog for **Nico Gräf** (nicograef.com). Zero-dependency,
 
 | Component | Technology |
 |-----------|-----------|
-| Language  | PHP 8.3 (vanilla, no framework; production runs 8.3, CI gates on 8.3 with an 8.4 forward-check) |
+| Language  | PHP 8.3 (vanilla, no framework; production runs 8.3, CI gates on 8.3; a weekly run adds an 8.4 forward-check) |
 | Templating | PHP output buffering (`ob_start` / `ob_get_clean`) |
 | Markdown | `public/vendor/Parsedown.php` (vendored) |
 | Syntax highlighting | `public/vendor/highlight.js` (vendored) |

@@ -1,26 +1,40 @@
 name: Deploy website
 
+# Paths name directories, not *.md: the articles live in public/content.
 on:
   push:
     branches: ["main"]
+    paths: &site-paths
+      - "public/**"
+      - "router.php"
+      - "tests/**"
+      - "phpstan.neon"
+      - "Makefile"
+      - ".github/workflows/deploy.yml"
   pull_request:
     branches: ["main"]
+    paths: *site-paths
+  workflow_dispatch:
+  # Weekly 8.4 forward-check.
+  schedule:
+    - cron: "17 5 * * 1"
 
 # Least-privilege token; no job here writes to the repo (deploy ships out via SSH).
 permissions:
   contents: read
 
-# Serialize deploys to the same ref — never abort a half-finished rsync.
+# Serialize deploys to the same ref — never abort a half-finished rsync. A PR run never deploys.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       matrix:
-        php-version: ["8.3", "8.4"]
+        php-version: ${{ github.event_name == 'schedule' && fromJSON('["8.3", "8.4"]') || fromJSON('["8.3"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,8 +51,9 @@ jobs:
 
   deploy:
     needs: lint
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

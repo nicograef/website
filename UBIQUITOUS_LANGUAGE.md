@@ -24,7 +24,7 @@
 
 | Term | Definition | Aliases to avoid |
 | --- | --- | --- |
-| **Deploy** | The act of syncing project files to the production server via `rsync` over SSH, triggered on push to `main` | Push, publish, release, upload |
+| **Deploy** | The act of syncing project files to the production server via `rsync` over SSH, triggered by a site change pushed to `main` or by hand | Push, publish, release, upload |
 | **SSH key** | The asymmetric key pair that authenticates the CI runner with the production server during a **Deploy** | Password, FTP credentials |
 
 ## Relationships
@@ -33,7 +33,7 @@
 - A **Project** is independent of **Articles** — they share only the **Layout**
 - A **Finding** belongs to exactly one **Handbook area**
 - A **Handbook sync** produces one or more **Findings**
-- A **Deploy** is triggered automatically; it is not part of a **Handbook sync**
+- A **Deploy** runs in CI; it is not part of a **Handbook sync**
 
 ## Example dialogue
 
