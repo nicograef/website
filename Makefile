@@ -39,6 +39,23 @@ smoke:         ## Boot the dev server and smoke-test every pretty-URL route
 
 check: lint stan smoke  ## Run the full CI quality gate (lint + PHPStan + smoke)
 
+.PHONY: push-gate hooks
+
+push-gate: check ## Run before every push (scripts/pre-push.sh)
+
+# --git-path resolves core.hooksPath and a linked worktree's shared hooks dir. Run it from the
+# main checkout: the link is absolute, and a removed worktree would leave it dangling.
+hooks:         ## Install the pre-push hook; refuses to replace a foreign one
+	@hook="$$(git rev-parse --path-format=absolute --git-path hooks)/pre-push"; \
+	src="$$(git rev-parse --show-toplevel)/scripts/pre-push.sh"; \
+	case "$$(readlink "$$hook")" in \
+	  */scripts/pre-push.sh) echo "hooks: $$hook already links to $$(readlink "$$hook")" ;; \
+	  *) if [ -e "$$hook" ] || [ -L "$$hook" ]; then \
+	       echo "hooks: $$hook is not ours; move it aside first" >&2; exit 1; \
+	     fi; \
+	     mkdir -p "$$(dirname "$$hook")" && ln -s "$$src" "$$hook" && echo "hooks: $$hook -> $$src" ;; \
+	esac
+
 # ── Performance Audit (local-only, not CI — see AGENTS.md) ──
 
 .PHONY: lighthouse
