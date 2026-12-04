@@ -440,5 +440,3 @@ Werkzeug-Ausgaben eingerückt, Gekürztes mit `…`.
 
 - The self-review in Step 6 is the primary quality gate for article content.
   Complete all check points and output the protocol before saving.
-- After task completion, include a human-readable summary paragraph alongside
-  the commit message (see AGENTS.md, Git Workflow).
