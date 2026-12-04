@@ -24,8 +24,9 @@ permissions:
   contents: read
 
 # Serialize deploys to the same ref — never abort a half-finished rsync. A PR run never deploys.
+# The schedule gets its own group: one pending run per group, so it must not replace a pending deploy.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}${{ github.event_name == 'schedule' && '-schedule' || '' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
