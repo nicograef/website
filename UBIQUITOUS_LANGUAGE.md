@@ -29,7 +29,7 @@
 
 ## Relationships
 
-- An **Article** is published only while it has exactly one **Article entry**
+- An **Article** is published only while an **Article entry** names its slug; the first matching entry wins
 - A **Project** is independent of **Articles** — they share only the **Layout**
 - A **Finding** belongs to exactly one **Handbook area**
 - A **Handbook sync** produces one or more **Findings**
