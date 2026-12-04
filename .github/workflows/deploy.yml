@@ -32,30 +32,8 @@ jobs:
           coverage: none
           tools: none
 
-      - name: Lint PHP files
-        run: |
-          find public router.php -name '*.php' -not -path 'public/vendor/*' -print0 \
-            | xargs -0 -n1 -P4 php -l
-          echo "All PHP files pass syntax check on PHP ${{ matrix.php-version }}"
-
-      - name: Cache PHPStan
-        uses: actions/cache@v6
-        with:
-          path: phpstan.phar
-          key: phpstan-2.1.17
-
-      - name: Download PHPStan
-        run: |
-          if [[ ! -f phpstan.phar ]]; then
-            wget -q https://github.com/phpstan/phpstan/releases/download/2.1.17/phpstan.phar
-            chmod +x phpstan.phar
-          fi
-
-      - name: Run PHPStan
-        run: php phpstan.phar analyse --no-progress
-
-      - name: Run route smoke tests
-        run: bash tests/smoke.sh
+      - name: Run the quality gate
+        run: make check
 
   deploy:
     needs: lint
