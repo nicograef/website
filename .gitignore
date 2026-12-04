@@ -4,9 +4,7 @@ Thumbs.db
 
 # ── IDE / Editor ─────────────────────────────────────────────────────────────
 .idea/
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
+.vscode/
 
 # ── Environment ──────────────────────────────────────────────────────────────
 .env
