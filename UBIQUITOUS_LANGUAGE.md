@@ -6,8 +6,7 @@
 | --- | --- | --- |
 | **Article** | A Markdown blog post authored in German, covering a software architecture topic | Blog post, post, entry |
 | **Project** | A portfolio item displayed on the homepage, defined in `public/content/projects.json` | Work, case study |
-| **Frontmatter** | The YAML metadata block at the top of an **Article** file (title, description, date, tags, image) | Metadata, header, YAML block |
-| **Tag** | A label attached to an **Article** via **Frontmatter** for categorization | Category, label |
+| **Article entry** | An **Article**'s record in `public/content/articles.json` (slug, title, description, date); it publishes the **Article** | Frontmatter, metadata, header |
 | **Layout** | The shared PHP page template in `public/templates/layout.php` that wraps every page's HTML shell | Page template, wrapper, shell |
 | **Vendor** | A third-party library manually copied into the `public/vendor/` directory — no package manager involved | Dependency, package, library |
 
@@ -26,11 +25,11 @@
 | Term | Definition | Aliases to avoid |
 | --- | --- | --- |
 | **Deploy** | The act of syncing project files to the production server via `rsync` over SSH, triggered on push to `main` | Push, publish, release, upload |
-| **SSH key** | The asymmetric key pair used to authenticate the CI runner with the production server during a **Deploy** | Password, FTP credentials |
+| **SSH key** | The asymmetric key pair that authenticates the CI runner with the production server during a **Deploy** | Password, FTP credentials |
 
 ## Relationships
 
-- An **Article** has exactly one set of **Frontmatter** and zero or more **Tags**
+- An **Article** is published only while it has exactly one **Article entry**
 - A **Project** is independent of **Articles** — they share only the **Layout**
 - A **Finding** belongs to exactly one **Handbook area**
 - A **Handbook sync** produces one or more **Findings**
@@ -38,12 +37,17 @@
 
 ## Example dialogue
 
-> **Dev:** "I added a new **Article** about CQRS — does it need anything special beyond the **Frontmatter**?"
-> **Domain expert:** "No — just a valid **Frontmatter** block with `title`, `date`, and at least one **Tag`. The **Layout** handles everything else."
-> **Dev:** "During the **Handbook sync** the CI workflow showed up as a **Finding** — specifically Outdated. What does that mean?"
-> **Domain expert:** "It means the **Target project** has the right pattern, but it's behind the **Handbook** — like using `checkout@v4` when the **Handbook area** references `@v5`. Not broken, just stale."
+> **Dev:** "I added a new **Article** about CQRS. Does it need anything beyond the Markdown file?"
+
+> **Domain expert:** "Yes, an **Article entry** with slug, title, description and date. The **Layout** handles everything else."
+
+> **Dev:** "The **Handbook sync** reported the CI workflow as an Outdated **Finding**. What does that mean?"
+
+> **Domain expert:** "The **Target project** has the right pattern but lags the **Handbook**. Example: `checkout@v4` where the **Handbook area** names `@v5`."
+
 > **Dev:** "And a Divergent **Finding**?"
-> **Domain expert:** "That's when the **Target project** consciously does something differently — like having no Makefile because the project rules forbid build tools. We flag it, but we don't auto-fix it."
+
+> **Domain expert:** "The **Target project** deliberately differs, like having no Composer because the project rules forbid it. We flag it but never auto-fix it."
 
 ## Flagged ambiguities
 
