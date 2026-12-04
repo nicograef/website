@@ -16,9 +16,6 @@ Thumbs.db
 # ── Logs ─────────────────────────────────────────────────────────────────────
 *.log
 
-# ── Tools (downloaded in CI, not vendored) ───────────────────────────────────
-phpstan.phar
-
 # ── Local-only tooling output (e.g. `make lighthouse` reports) ───────────────
 tmp/
 

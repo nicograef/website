@@ -8,19 +8,34 @@
 dev:           ## Start the PHP dev server on :8080
 	php -S 0.0.0.0:8080 -t public router.php
 
-# ── Code Quality (mirrors .github/workflows/deploy.yml lint job) ──
+# ── Code Quality (CI runs `make check`) ──
+
+PHPSTAN_VERSION := 2.1.17
+PHPSTAN := tmp/phpstan-$(PHPSTAN_VERSION).phar
+PHP_IMAGE := php:8.3-cli@sha256:a59cecda6bd7ba9b117d3f1047963fdd6e04f8a87012401831ef3caf44324f9a
+
+# Production runs PHP 8.3; without a local php the gate runs in the official image.
+PHP_IN_DOCKER ?= $(if $(shell command -v php),0,1)
+ifeq ($(PHP_IN_DOCKER),1)
+PHP_RUN := docker run --rm --user "$$(id -u):$$(id -g)" -v "$(CURDIR):/app" -w /app $(PHP_IMAGE)
+endif
 
 .PHONY: lint stan smoke check
 
-lint:          ## Syntax-lint all user PHP files on the local PHP
-	find public router.php -name '*.php' -not -path 'public/vendor/*' -print0 \
-		| xargs -0 -n1 -P4 php -l
+lint:          ## Syntax-lint all user PHP files (local PHP or php:8.3-cli)
+	$(PHP_RUN) sh -c "find public router.php -name '*.php' -not -path 'public/vendor/*' -print0 \
+		| xargs -0 -n1 -P4 php -l"
 
-stan:          ## Run PHPStan static analysis
-	php phpstan.phar analyse --no-progress
+$(PHPSTAN):
+	mkdir -p $(@D)
+	curl -fsSL -o $@.part https://github.com/phpstan/phpstan/releases/download/$(PHPSTAN_VERSION)/phpstan.phar
+	mv $@.part $@
+
+stan: $(PHPSTAN)  ## Run PHPStan static analysis
+	$(PHP_RUN) php $(PHPSTAN) analyse --no-progress --memory-limit=1G
 
 smoke:         ## Boot the dev server and smoke-test every pretty-URL route
-	bash tests/smoke.sh
+	$(PHP_RUN) bash tests/smoke.sh
 
 check: lint stan smoke  ## Run the full CI quality gate (lint + PHPStan + smoke)
 
