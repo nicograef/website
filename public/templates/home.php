@@ -101,15 +101,11 @@ $jobs = [
         <h3 class="early-heading"><?= $isGerman ? 'Frühe Projekte &amp; Experimente' : 'Early projects &amp; experiments' ?></h3>
         <div class="early-grid">
             <?php foreach ($earlyProjects as $project): ?>
-                <?php
-                $titleParts = explode(' / ', $project['title'], 2);
-                $projectName = $titleParts[0];
-                $projectYear = $titleParts[1] ?? '';
-                ?>
+                <?php [$projectName, $projectYear] = explode(' / ', $project['title'], 2); ?>
                 <a class="card early-card"<?php if (isset($project['linkUrl'])): ?> href="<?= htmlspecialchars($project['linkUrl']) ?>" target="_blank" rel="noreferrer"<?php endif; ?>>
                     <img src="<?= htmlspecialchars($project['image']) ?>" alt="<?= htmlspecialchars($projectName) ?>" loading="lazy">
                     <div class="early-body">
-                        <div class="early-name"><?= htmlspecialchars($projectName) ?><?php if ($projectYear !== ''): ?> <span class="early-year"><?= htmlspecialchars($projectYear) ?></span><?php endif; ?></div>
+                        <div class="early-name"><?= htmlspecialchars($projectName) ?> <span class="early-year"><?= htmlspecialchars($projectYear) ?></span></div>
                         <span class="early-desc"><?= htmlspecialchars($project['description']) ?></span>
                         <span class="tags early-tags">
                             <?php foreach (array_slice($project['tags'], 0, 3) as $tag): ?><span class="chip"><?= htmlspecialchars($tag) ?></span><?php endforeach; ?>
