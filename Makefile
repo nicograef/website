@@ -13,7 +13,7 @@ dev:           ## Start the PHP dev server on :8080
 PHPSTAN_VERSION := 2.1.17
 PHPSTAN_SHA256 := 767edc1d6a596308c9bdd1fa7e42bf27c88ce3772b8e527cba87dc1c19bd1c3b
 PHPSTAN := tmp/phpstan-$(PHPSTAN_VERSION).phar
-PHP_IMAGE := php:8.3-cli@sha256:a59cecda6bd7ba9b117d3f1047963fdd6e04f8a87012401831ef3caf44324f9a
+PHP_IMAGE := php:8.3-apache@sha256:358bdcd2649e07dd0a5f77e0e2790d55665685c313c138e9d3e9cd8183e3ebdc
 
 # Production runs PHP 8.3; without a local php the gate runs in the official image.
 PHP_IN_DOCKER ?= $(if $(shell command -v php),0,1)
@@ -21,12 +21,11 @@ ifeq ($(PHP_IN_DOCKER),1)
 PHP_RUN := docker run --rm --user "$$(id -u):$$(id -g)" -v "$(CURDIR):/app" -w /app $(PHP_IMAGE)
 endif
 
-APACHE_IMAGE := php:8.3-apache@sha256:358bdcd2649e07dd0a5f77e0e2790d55665685c313c138e9d3e9cd8183e3ebdc
 ACTIONLINT_IMAGE := rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
 
 .PHONY: lint stan smoke apache check check-ci check-docs
 
-lint:          ## Syntax-lint all PHP files (local PHP or php:8.3-cli)
+lint:          ## Syntax-lint all PHP files (local PHP or Docker)
 	$(PHP_RUN) sh -c "find public router.php -name '*.php' -print0 | xargs -0 -n1 -P4 php -l"
 
 # The checksum pins the one tool this repository downloads.
@@ -43,14 +42,16 @@ smoke:         ## Boot the dev server and smoke-test the routes
 	$(PHP_RUN) bash tests/smoke.sh
 
 apache:        ## Check public/.htaccess on a real Apache (needs Docker)
-	APACHE_IMAGE=$(APACHE_IMAGE) bash tests/apache.sh
+	APACHE_IMAGE=$(PHP_IMAGE) bash tests/apache.sh
 
 check-ci:      ## Run actionlint over .github/workflows (needs Docker; CI's workflows job)
 	docker run --rm --network none --user "$$(id -u):$$(id -g)" -v "$(CURDIR):/repo:ro" -w /repo $(ACTIONLINT_IMAGE) -color
 
-# The stamp lets scripts/pre-push.sh skip the gate for a commit that passed it on a clean tree.
+# A green run on a clean tree stamps the HEAD it started on; scripts/pre-push.sh then skips the gate for that commit.
+CLEAN_HEAD = [ -n "$$(git status --porcelain 2>&1)" ] || git rev-parse HEAD
+START_HEAD := $(shell $(CLEAN_HEAD))
 check: lint stan smoke check-docs  ## Run the full quality gate (lint + PHPStan + smoke + docs)
-	@if [ -z "$$(git status --porcelain 2>&1)" ]; then git rev-parse HEAD > "$$(git rev-parse --git-path check-stamp)"; fi
+	@[ -z "$(START_HEAD)" ] || [ "$(START_HEAD)" != "$$($(CLEAN_HEAD))" ] || echo "$(START_HEAD)" > "$$(git rev-parse --git-path check-stamp)"
 
 DOCS := AGENTS.md README.md
 HANDBOOK ?= $(HOME)/r/handbook
@@ -79,11 +80,11 @@ hooks:         ## Install the pre-push hook; refuses to replace a foreign one
 	     mkdir -p "$$(dirname "$$hook")" && ln -s "$$src" "$$hook" && echo "hooks: $$hook -> $$src" ;; \
 	esac
 
-# ── Performance Audit (local-only, not CI — see AGENTS.md) ──
+# ── Performance Audit (local-only, not CI) ──
 
 .PHONY: lighthouse
 
-lighthouse:    ## Run a local Lighthouse audit (perf/a11y/SEO) against / and /cv — reports in tmp/lighthouse/
+lighthouse:    ## Run a local Lighthouse audit (perf/a11y/SEO) against / and /cv — reports in tmp/lighthouse/; CHROME_PATH overrides the browser
 	mkdir -p tmp/lighthouse
 	HOST=127.0.0.1; PORT="$${LIGHTHOUSE_PORT:-8098}"; \
 	php -S "$$HOST:$$PORT" -t public router.php >tmp/lighthouse/server.log 2>&1 & \

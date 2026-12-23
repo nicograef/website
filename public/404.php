@@ -17,6 +17,6 @@ render(__DIR__ . '/templates/404-page.php', [
     'pageDescription' => $isGerman
         ? 'Diese Seite gibt es nicht. Vielleicht ein alter Link – oder ein Tippfehler.'
         : 'This page doesn’t exist. Maybe an old link — or a typo.',
-    'pageStyles' => ['/assets/css/error.css'],
+    'pageStyle' => '/assets/css/error.css',
     'lang' => $lang,
 ]);

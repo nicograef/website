@@ -38,7 +38,6 @@
   h1 {
     font-size: clamp(44px, 6vw, 72px);
     line-height: 1.05;
-    font-weight: 700;
     letter-spacing: -0.02em;
     margin: 0 0 26px;
     animation: rise 0.6s 0.08s ease both;
@@ -71,10 +70,8 @@
   animation: rise 0.7s 0.2s ease both;
 
   img {
-    width: 100%;
     aspect-ratio: 4 / 4.5;
     object-fit: cover;
-    object-position: 50% 15%;
     border-radius: 26px;
     box-shadow: 0 30px 70px -18px rgba(60, 50, 20, 0.35);
     display: block;
@@ -122,7 +119,6 @@
 
 .section-title {
   font-size: 34px;
-  font-weight: 700;
   margin: 0 0 28px;
 }
 
@@ -161,10 +157,8 @@
   }
 
   .featured-chips {
-    display: flex;
     gap: 8px;
     margin-bottom: 18px;
-    flex-wrap: wrap;
   }
 
   .featured-chip {
@@ -173,12 +167,10 @@
     padding: 4px 12px;
     font-size: 12.5px;
     color: #c9c5b4;
-    white-space: nowrap;
   }
 
   h3 {
     font-size: 30px;
-    font-weight: 700;
     margin: 0 0 14px;
   }
 
@@ -189,8 +181,6 @@
   }
 
   p {
-    font-size: 15.5px;
-    line-height: 1.6;
     color: #b5b1a0;
     margin: 0 0 24px;
   }
@@ -207,10 +197,8 @@
   }
 
   img {
-    width: 100%;
     border-radius: 16px;
     box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.6);
-    display: block;
   }
 }
 
@@ -247,8 +235,6 @@
     }
 
     .job-tags {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
       margin-top: 16px;
     }
@@ -279,12 +265,10 @@
     }
 
     .early-body {
-      display: block;
       padding: 14px 16px;
     }
 
     .early-name {
-      display: block;
       font-weight: 600;
       font-size: 14.5px;
     }
@@ -297,7 +281,6 @@
     .early-desc {
       display: -webkit-box;
       -webkit-line-clamp: 3;
-      line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
       margin-top: 6px;
@@ -307,9 +290,6 @@
     }
 
     .early-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
       margin-top: 10px;
     }
   }

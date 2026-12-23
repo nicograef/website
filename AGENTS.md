@@ -4,15 +4,7 @@ Portfolio and CV of **Nico Gräf**. Vanilla PHP 8.3 with two pages, `/` and `/cv
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `make dev` | Dev server on :8080. |
-| `make check` | Quality gate: `php -l`, PHPStan level max, `tests/smoke.sh`, `make check-docs`. Without local PHP it runs in Docker. |
-| `make check-docs` | Prose scan of `AGENTS.md` and `README.md`. Needs a handbook clone at `HANDBOOK`; CI has none and skips it. |
-| `make apache` | `tests/apache.sh`: checks `public/.htaccess` on a real Apache. Needs Docker. |
-| `make check-ci` | actionlint over `.github/workflows`. Needs Docker. |
-| `make lighthouse` | Local only: Lighthouse audit of `/` and `/cv`; reports in `tmp/lighthouse/`. `CHROME_PATH` overrides the browser. |
-| `make hooks` | Installs the pre-push hook. It runs `make check` before a push to `main` or a release branch. |
+`make help` lists the targets. `make check` is the quality gate.
 
 A push to `main` that touches the site deploys `public/` with rsync over SSH. The deploy waits for the gate, `make apache` and the workflow checks.
 
@@ -28,15 +20,7 @@ Only `public/` is deployed.
 
 A new route goes into both `public/.htaccess` and `router.php`, the router of the dev server.
 
-`render($template, $vars)` turns each entry of `$vars` into a variable for the template and the layout:
-
-| Variable | Meaning |
-|----------|---------|
-| `pageTitle`, `pageDescription` | Title and description, also for Open Graph |
-| `lang` | `de` or `en` |
-| `pageStyles` | List of the page's stylesheets |
-| `pageUrl` | Canonical path; only the 404 page omits it and gets `noindex` |
-| `currentPage` | Optional: `home` or `cv`, marks the navigation entry |
+`render($template, $vars)` turns each entry of `$vars` into a variable for the template and the layout. The docblock of `layout.php` lists the layout's variables. A page without `pageUrl` gets `noindex`.
 
 ## Server and security
 

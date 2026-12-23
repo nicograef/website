@@ -6,7 +6,6 @@
     "location": "Freiburg im Breisgau, Germany",
     "location_de": "Freiburg im Breisgau",
     "email": "graef.nico@gmail.com",
-    "website": "https://nicograef.com",
     "linkedin": "https://www.linkedin.com/in/nicograef",
     "github": "https://github.com/nicograef",
     "summary": "Hey, I’m Nico, a senior software engineer from Freiburg, Germany. For over ten years, I’ve been developing software in a variety of roles: as a freelance web developer, as a fullstack engineer in a large company, and as a team lead at a software startup. Since September 2026 I’ve been building the platform core for AI-assisted appliance repair at Gyva in Freiburg. I truly enjoy building modern web applications, solving complex problems, and exploring new technologies. Currently I’m building jotti, a point-of-sale system for non-profits designed for Germany’s cash-register regulation (KassenSichV).",
@@ -247,6 +246,7 @@
       "start": "2013",
       "end": "2020",
       "grade": "1.8",
+      "grade_de": "1,8",
       "description": "Focus areas: Java, C, C++, SQL, algorithms and data structures, embedded systems, microcontrollers, electronics, technical computer science.",
       "description_de": "Schwerpunkte: Java, C, C++, SQL, Algorithmen und Datenstrukturen, Eingebettete Systeme, Mikrocontroller, Elektronik, Technische Informatik.",
       "tags": [

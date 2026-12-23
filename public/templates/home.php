@@ -3,18 +3,43 @@
 declare(strict_types=1);
 
 /**
- * Homepage template
- *
  * @var string        $lang 'de' or 'en'
  * @var list<Project> $earlyProjects
  */
 
 $isGerman = $lang === 'de';
+
+$jobs = [
+    [
+        'name' => 'Gyva',
+        'period' => $isGerman ? 'seit 2026' : 'since 2026',
+        'text' => $isGerman
+            ? 'Plattformkern der KI-Diagnose für angeleitete Gerätereparatur: Datenpipeline, Wissensgraph, Retrieval (GraphRAG) und LLM-Orchestrierung mit Quellenbelegen in Python und PostgreSQL.'
+            : 'Platform core of the AI diagnosis for guided appliance repair: data pipeline, knowledge graph, retrieval (GraphRAG) and source-grounded LLM orchestration in Python and PostgreSQL.',
+        'tags' => ['Python', 'PostgreSQL', 'Knowledge Graph', 'RAG', 'LLM'],
+    ],
+    [
+        'name' => 'Haufe Akademie',
+        'period' => '2024–2026',
+        'text' => $isGerman
+            ? 'Event-getriebene Serverless-Systeme auf AWS und React-Frontends im Scrum-Team des Weiterbildungsbereichs der Haufe Group.'
+            : 'Event-driven serverless systems on AWS and React frontends in a Scrum team of Haufe Group’s training and education division.',
+        'tags' => ['AWS', 'Serverless', 'TypeScript', 'Event-Driven', 'React'],
+    ],
+    [
+        'name' => 'Idana',
+        'period' => '2020–2024',
+        'text' => $isGerman
+            ? 'Vom Fullstack-Entwickler zum Team Lead: Führung von fünf Entwicklern und Migration des Backends auf eine Go-Architektur.'
+            : 'From fullstack developer to team lead: leading a team of five developers and migrating the backend to a Go architecture.',
+        'tags' => ['Go', 'TypeScript', 'Vue.js', 'Google Cloud', 'E2EE'],
+    ],
+];
 ?>
 <main id="content">
     <section class="hero-wrap">
-        <div class="glow hero-glow-blue" aria-hidden="true"></div>
-        <div class="glow glow-amber hero-glow-amber" aria-hidden="true"></div>
+        <div class="glow hero-glow-blue"></div>
+        <div class="glow glow-amber hero-glow-amber"></div>
         <div class="container hero">
             <div>
                 <p class="eyebrow hero-eyebrow">Senior Software Engineer · Freiburg im Breisgau</p>
@@ -30,9 +55,9 @@ $isGerman = $lang === 'de';
                 </div>
             </div>
             <div class="hero-portrait">
-                <img src="/assets/img/nico.webp" alt="Nico Gräf" width="960" height="842" loading="eager" fetchpriority="high">
+                <img src="/assets/img/nico.webp" alt="Nico Gräf" width="960" height="842" fetchpriority="high">
                 <div class="hero-badge"><strong>10+ <?= $isGerman ? 'Jahre' : 'years' ?></strong> <span><?= $isGerman ? 'Softwareentwicklung' : 'of software development' ?></span></div>
-                <div class="hero-underline" aria-hidden="true"></div>
+                <div class="hero-underline"></div>
             </div>
         </div>
     </section>
@@ -43,14 +68,10 @@ $isGerman = $lang === 'de';
 
         <article class="featured-card">
             <div>
-                <div class="featured-chips">
-                    <span class="featured-chip">Go</span>
-                    <span class="featured-chip">TypeScript</span>
-                    <span class="featured-chip">React</span>
-                    <span class="featured-chip">PostgreSQL</span>
-                    <span class="featured-chip">Event Sourcing</span>
-                    <span class="featured-chip">DDD</span>
-                    <span class="featured-chip">KassenSichV</span>
+                <div class="tags featured-chips">
+                    <?php foreach (['Go', 'TypeScript', 'React', 'PostgreSQL', 'Event Sourcing', 'DDD', 'KassenSichV'] as $tag): ?>
+                        <span class="featured-chip"><?= $tag ?></span>
+                    <?php endforeach; ?>
                 </div>
                 <h3>jotti <span class="featured-since">/ <?= $isGerman ? 'seit' : 'since' ?> 2025</span></h3>
                 <?php if ($isGerman): ?>
@@ -58,57 +79,23 @@ $isGerman = $lang === 'de';
                 <?php else: ?>
                     <p>Free mobile point-of-sale system for clubs and non-profit organizations: orders, receipts, and daily close right on the smartphone, designed for KassenSichV. Service staff take payment table by table in the browser, self-hosted via Docker and backed by a complete, event-sourced history.</p>
                 <?php endif; ?>
-                <a class="featured-link" href="https://jotti.rocks" target="_blank" rel="noopener noreferrer"><?= $isGerman ? 'Website besuchen' : 'Visit website' ?> →</a>
+                <a class="featured-link" href="https://jotti.rocks" target="_blank" rel="noreferrer"><?= $isGerman ? 'Website besuchen' : 'Visit website' ?> →</a>
             </div>
             <img src="/assets/img/jotti.webp" alt="jotti Screenshot" width="1200" height="630" loading="lazy">
         </article>
 
         <div class="job-cards">
-            <article class="card job-card">
-                <h3>Gyva <span class="job-since">/ <?= $isGerman ? 'seit' : 'since' ?> 2026</span></h3>
-                <?php if ($isGerman): ?>
-                    <p>Plattformkern der KI-Diagnose für angeleitete Gerätereparatur: Datenpipeline, Wissensgraph, Retrieval (GraphRAG) und LLM-Orchestrierung mit Quellenbelegen in Python und PostgreSQL.</p>
-                <?php else: ?>
-                    <p>Platform core of the AI diagnosis for guided appliance repair: data pipeline, knowledge graph, retrieval (GraphRAG) and source-grounded LLM orchestration in Python and PostgreSQL.</p>
-                <?php endif; ?>
-                <div class="job-tags">
-                    <span class="chip">Python</span>
-                    <span class="chip">PostgreSQL</span>
-                    <span class="chip">Knowledge Graph</span>
-                    <span class="chip">RAG</span>
-                    <span class="chip">LLM</span>
-                </div>
-            </article>
-            <article class="card job-card">
-                <h3>Haufe Akademie <span class="job-since">/ 2024&ndash;2026</span></h3>
-                <?php if ($isGerman): ?>
-                    <p>Event-getriebene Serverless-Systeme auf AWS und React-Frontends im Scrum-Team des Weiterbildungsbereichs der Haufe Group.</p>
-                <?php else: ?>
-                    <p>Event-driven serverless systems on AWS and React frontends in a Scrum team of Haufe Group&rsquo;s training and education division.</p>
-                <?php endif; ?>
-                <div class="job-tags">
-                    <span class="chip">AWS</span>
-                    <span class="chip">Serverless</span>
-                    <span class="chip">TypeScript</span>
-                    <span class="chip">Event-Driven</span>
-                    <span class="chip">React</span>
-                </div>
-            </article>
-            <article class="card job-card">
-                <h3>Idana <span class="job-since">/ 2020&ndash;2024</span></h3>
-                <?php if ($isGerman): ?>
-                    <p>Vom Fullstack-Entwickler zum Team Lead: Führung von fünf Entwicklern und Migration des Backends auf eine Go-Architektur.</p>
-                <?php else: ?>
-                    <p>From fullstack developer to team lead: leading a team of five developers and migrating the backend to a Go architecture.</p>
-                <?php endif; ?>
-                <div class="job-tags">
-                    <span class="chip">Go</span>
-                    <span class="chip">TypeScript</span>
-                    <span class="chip">Vue.js</span>
-                    <span class="chip">Google Cloud</span>
-                    <span class="chip">E2EE</span>
-                </div>
-            </article>
+            <?php foreach ($jobs as $job): ?>
+                <article class="card job-card">
+                    <h3><?= htmlspecialchars($job['name']) ?> <span class="job-since">/ <?= htmlspecialchars($job['period']) ?></span></h3>
+                    <p><?= htmlspecialchars($job['text']) ?></p>
+                    <div class="tags job-tags">
+                        <?php foreach ($job['tags'] as $tag): ?>
+                            <span class="chip"><?= htmlspecialchars($tag) ?></span>
+                        <?php endforeach; ?>
+                    </div>
+                </article>
+            <?php endforeach; ?>
         </div>
 
         <h3 class="early-heading"><?= $isGerman ? 'Frühe Projekte &amp; Experimente' : 'Early projects &amp; experiments' ?></h3>
@@ -118,23 +105,17 @@ $isGerman = $lang === 'de';
                 $titleParts = explode(' / ', $project['title'], 2);
                 $projectName = $titleParts[0];
                 $projectYear = $titleParts[1] ?? '';
-                $projectTags = array_slice($project['tags'], 0, 3);
-                ob_start();
                 ?>
-                <img src="<?= htmlspecialchars($project['image']) ?>" alt="<?= htmlspecialchars($projectName) ?>" loading="lazy">
-                <span class="early-body">
-                    <span class="early-name"><?= htmlspecialchars($projectName) ?><?php if ($projectYear !== ''): ?> <span class="early-year"><?= htmlspecialchars($projectYear) ?></span><?php endif; ?></span>
-                    <span class="early-desc"><?= htmlspecialchars($project['description']) ?></span>
-                    <span class="early-tags">
-                        <?php foreach ($projectTags as $tag): ?><span class="chip"><?= htmlspecialchars($tag) ?></span><?php endforeach; ?>
-                    </span>
-                </span>
-                <?php $projectBody = ob_get_clean(); ?>
-                <?php if (!empty($project['linkUrl'])): ?>
-                    <a class="card early-card" href="<?= htmlspecialchars($project['linkUrl']) ?>" target="_blank" rel="noopener noreferrer"><?= $projectBody ?></a>
-                <?php else: ?>
-                    <div class="card early-card"><?= $projectBody ?></div>
-                <?php endif; ?>
+                <a class="card early-card"<?php if (isset($project['linkUrl'])): ?> href="<?= htmlspecialchars($project['linkUrl']) ?>" target="_blank" rel="noreferrer"<?php endif; ?>>
+                    <img src="<?= htmlspecialchars($project['image']) ?>" alt="<?= htmlspecialchars($projectName) ?>" loading="lazy">
+                    <div class="early-body">
+                        <div class="early-name"><?= htmlspecialchars($projectName) ?><?php if ($projectYear !== ''): ?> <span class="early-year"><?= htmlspecialchars($projectYear) ?></span><?php endif; ?></div>
+                        <span class="early-desc"><?= htmlspecialchars($project['description']) ?></span>
+                        <span class="tags early-tags">
+                            <?php foreach (array_slice($project['tags'], 0, 3) as $tag): ?><span class="chip"><?= htmlspecialchars($tag) ?></span><?php endforeach; ?>
+                        </span>
+                    </div>
+                </a>
             <?php endforeach; ?>
         </div>
     </section>

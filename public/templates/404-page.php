@@ -3,8 +3,6 @@
 declare(strict_types=1);
 
 /**
- * 404 page template
- *
  * @var string $lang 'de' or 'en'
  */
 
@@ -23,8 +21,6 @@ $isGerman = $lang === 'de';
                 ? 'Vielleicht ein alter Link &ndash; oder ein Tippfehler. Hier geht&#8217;s zur&uuml;ck:'
                 : 'Maybe an old link &mdash; or a typo. Here&#8217;s the way back:' ?>
         </p>
-        <div class="error-actions">
-            <a class="btn-primary" href="/"><?= $isGerman ? 'Zur Startseite' : 'Back to home' ?></a>
-        </div>
+        <a class="btn-primary" href="/"><?= $isGerman ? 'Zur Startseite' : 'Back to home' ?></a>
     </div>
 </main>
