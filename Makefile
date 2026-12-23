@@ -10,8 +10,8 @@ dev:           ## Start the PHP dev server on :8080
 
 # ── Code Quality (CI runs `make check`) ──
 
-PHPSTAN_VERSION := 2.1.17
-PHPSTAN_SHA256 := 767edc1d6a596308c9bdd1fa7e42bf27c88ce3772b8e527cba87dc1c19bd1c3b
+PHPSTAN_VERSION := 2.4.1
+PHPSTAN_SHA256 := cffaef13a39181cf196706da6540a9a987430306716044860cb04677d5406690
 PHPSTAN := tmp/phpstan-$(PHPSTAN_VERSION).phar
 PHP_IMAGE := php:8.3-apache@sha256:358bdcd2649e07dd0a5f77e0e2790d55665685c313c138e9d3e9cd8183e3ebdc
 
