@@ -4,16 +4,14 @@ declare(strict_types=1);
 
 /**
  * Homepage template
- * Variables: $lang ('de'|'en'), $latestArticles (3 newest articles), $earlyProjects (all projects with 'early' flag)
  *
- * @var string         $lang
- * @var list<Article>  $latestArticles
- * @var list<Project>  $earlyProjects
+ * @var string        $lang 'de' or 'en'
+ * @var list<Project> $earlyProjects
  */
 
 $isGerman = $lang === 'de';
 ?>
-<main>
+<main id="content">
     <section class="hero-wrap">
         <div class="glow hero-glow-blue" aria-hidden="true"></div>
         <div class="glow glow-amber hero-glow-amber" aria-hidden="true"></div>
@@ -32,27 +30,10 @@ $isGerman = $lang === 'de';
                 </div>
             </div>
             <div class="hero-portrait">
-                <img src="/assets/img/nico-social.jpg" alt="Nico Gräf" width="1118" height="980" loading="eager" fetchpriority="high">
-                <div class="hero-badge"><strong>10+ <?= $isGerman ? 'Jahre' : 'years' ?></strong> <span><?= $isGerman ? 'Software-Entwicklung' : 'of software development' ?></span></div>
+                <img src="/assets/img/nico.webp" alt="Nico Gräf" width="960" height="842" loading="eager" fetchpriority="high">
+                <div class="hero-badge"><strong>10+ <?= $isGerman ? 'Jahre' : 'years' ?></strong> <span><?= $isGerman ? 'Softwareentwicklung' : 'of software development' ?></span></div>
                 <div class="hero-underline" aria-hidden="true"></div>
             </div>
-        </div>
-    </section>
-
-    <section id="artikel" class="container blog-teaser">
-        <p class="eyebrow section-eyebrow">Blog</p>
-        <div class="section-head">
-            <h2><?= $isGerman ? 'Neueste Artikel' : 'Latest articles' ?></h2>
-            <a class="section-link" href="/articles"><?= $isGerman ? 'Alle Artikel' : 'All articles' ?> →</a>
-        </div>
-        <div class="article-grid">
-            <?php foreach ($latestArticles as $article): ?>
-                <a class="card article-card" href="/articles/<?= htmlspecialchars($article['slug']) ?>">
-                    <span class="article-date"><?= htmlspecialchars(formatArticleDate($article['date'], $lang)) ?></span>
-                    <span class="article-title"><?= htmlspecialchars($article['title']) ?></span>
-                    <span class="article-description"><?= htmlspecialchars($article['description']) ?></span>
-                </a>
-            <?php endforeach; ?>
         </div>
     </section>
 
@@ -75,11 +56,11 @@ $isGerman = $lang === 'de';
                 <?php if ($isGerman): ?>
                     <p>Kostenloses mobiles Kassensystem für Vereine und gemeinnützige Organisationen: Bestellungen, Bons und Tagesabschluss direkt auf dem Smartphone, ausgelegt auf die KassenSichV. Servicekräfte kassieren Tisch für Tisch im Browser, self-hosted via Docker und abgesichert durch eine lückenlose, event-basierte Historie.</p>
                 <?php else: ?>
-                    <p>Free mobile point-of-sale system for clubs and non-profit organizations: orders, receipts, and daily close right on the smartphone, designed for KassenSichV. Service staff take payment table by table in the browser, self-hosted via Docker and backed by an audit-proof, event-sourced history.</p>
+                    <p>Free mobile point-of-sale system for clubs and non-profit organizations: orders, receipts, and daily close right on the smartphone, designed for KassenSichV. Service staff take payment table by table in the browser, self-hosted via Docker and backed by a complete, event-sourced history.</p>
                 <?php endif; ?>
                 <a class="featured-link" href="https://jotti.rocks" target="_blank" rel="noopener noreferrer"><?= $isGerman ? 'Website besuchen' : 'Visit website' ?> →</a>
             </div>
-            <img src="/assets/img/jotti.png" alt="jotti Screenshot" width="1516" height="854" loading="lazy">
+            <img src="/assets/img/jotti.webp" alt="jotti Screenshot" width="1200" height="630" loading="lazy">
         </article>
 
         <div class="job-cards">

@@ -25,7 +25,7 @@
   .error-content {
     position: relative;
     text-align: center;
-    padding: 80px 32px;
+    padding: 80px var(--gutter);
   }
 
   .error-code {
@@ -55,10 +55,6 @@
   }
 
   .error-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    justify-content: center;
     animation: rise 0.6s 0.24s ease both;
   }
 }

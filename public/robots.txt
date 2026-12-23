@@ -1,12 +1,4 @@
-# robots.txt for nicograef.com
 User-agent: *
 Allow: /
 
-# Sitemap
 Sitemap: https://nicograef.com/sitemap.xml
-
-# Disallow access to internal folders
-Disallow: /content/
-Disallow: /includes/
-Disallow: /templates/
-Disallow: /vendor/

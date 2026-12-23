@@ -3,22 +3,18 @@
 declare(strict_types=1);
 
 /**
- * Resolve the page language from the Accept-Language header.
- *
- * German is the canonical default: a German entry, or a request with no
- * language signal at all (crawlers, direct hits), yields German. Any other
- * stated language (English, French, Spanish, …) yields English, so
- * non-German visitors read the bilingual pages in English rather than German.
- * Entries rejected via q=0 (RFC 9110: "not acceptable") are ignored.
+ * German for a German Accept-Language entry or a header that names no language, English otherwise.
+ * An entry with q=0 is "not acceptable" (RFC 9110) and does not count.
  */
 function detectLang(): string
 {
+    header('Vary: Accept-Language', false);
     $header = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '';
     if (!is_string($header)) {
         $header = '';
     }
     $header = preg_replace('/[^,]*;\s*q=0(?:\.0{1,3})?\s*(?=,|$)/i', '', $header) ?? '';
-    if (trim($header) === '' || preg_match('/(^|,)\s*de\b/i', $header)) {
+    if (!preg_match('/(^|,)\s*[a-z]/i', $header) || preg_match('/(^|,)\s*de\b/i', $header)) {
         return 'de';
     }
     return 'en';

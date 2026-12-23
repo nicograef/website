@@ -1,6 +1,5 @@
 name: Deploy website
 
-# Paths name directories, not *.md: the articles live in public/content.
 on:
   push:
     branches: ["main"]
@@ -51,6 +50,11 @@ jobs:
 
       - name: Run the quality gate
         run: make check
+
+      # The built-in server of `make check` ignores .htaccess.
+      - name: Check .htaccess on Apache
+        if: matrix.php-version == '8.3'
+        run: make apache
 
   workflows:
     runs-on: ubuntu-latest

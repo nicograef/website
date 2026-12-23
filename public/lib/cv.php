@@ -2,57 +2,19 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/content.php';
+
 /**
- * Load and localize CV data from content/cv.json.
- *
  * @return CvData
  */
 function loadCV(string $lang): array
 {
-    $json = file_get_contents(__DIR__ . '/../content/cv.json');
-    /** @var array<string, mixed> $data */
-    $data = json_decode($json === false ? '{}' : $json, true);
     /** @var CvData $cv */
-    $cv = resolveLocale($data, $lang);
+    $cv = loadContent('cv.json', $lang);
     return $cv;
 }
 
-/**
- * Recursively resolve _de fields: if $lang is 'de' and a key_de sibling
- * exists, replace key with key_de, then drop the _de field.
- *
- * @param  array<array-key, mixed> $data
- * @return array<array-key, mixed>
- */
-function resolveLocale(array $data, string $lang): array
-{
-    $resolved = [];
-    foreach ($data as $key => $value) {
-        if (is_string($key) && substr($key, -3) === '_de') {
-            continue; // handled when processing the base key
-        }
-        if ($lang === 'de' && array_key_exists($key . '_de', $data)) {
-            $value = $data[$key . '_de'];
-        }
-        if (is_array($value)) {
-            // Indexed array (list) vs associative array
-            if (array_values($value) === $value) {
-                $value = array_map(
-                    fn($item) => is_array($item) ? resolveLocale($item, $lang) : $item,
-                    $value
-                );
-            } else {
-                $value = resolveLocale($value, $lang);
-            }
-        }
-        $resolved[$key] = $value;
-    }
-    return $resolved;
-}
-
-/**
- * Format a YYYY-MM or YYYY date string for display.
- */
+/** $date is YYYY-MM or YYYY. */
 function formatCVDate(string $date, string $lang): string
 {
     if (strlen($date) === 4) {
@@ -67,8 +29,6 @@ function formatCVDate(string $date, string $lang): string
 }
 
 /**
- * Return all UI labels for the CV page in the given language.
- *
  * @return array<string, string>
  */
 function cvLabels(string $lang): array

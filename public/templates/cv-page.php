@@ -23,12 +23,12 @@ $summaryHtml = str_replace('jotti', '<strong>jotti</strong>', htmlspecialchars($
 
 $stationCount = count($cv['experience']);
 ?>
-<main class="cv">
+<main id="content" class="cv">
     <div class="cv-hero">
         <div class="glow cv-glow-blue" aria-hidden="true"></div>
         <div class="glow glow-amber cv-glow-amber" aria-hidden="true"></div>
         <div class="cv-container cv-head">
-            <img class="cv-photo" src="/assets/img/nico-social.jpg" alt="<?= htmlspecialchars($basics['name']) ?>" width="120" height="120">
+            <img class="cv-photo" src="/assets/img/nico-small.webp" alt="<?= htmlspecialchars($basics['name']) ?>" width="120" height="120">
             <div class="cv-head-text">
                 <h1><?= htmlspecialchars($basics['name']) ?></h1>
                 <p class="cv-headline"><?= htmlspecialchars($basics['headline']) ?> · <?= htmlspecialchars($basics['location']) ?></p>

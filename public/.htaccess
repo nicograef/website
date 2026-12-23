@@ -1,79 +1,41 @@
-# Custom error pages
+# MultiViews would answer /cv, /404 and /index itself, before the rewrite rules run.
+Options -Indexes -MultiViews
 ErrorDocument 404 /404.php
+AddType image/webp .webp
 
-# URL Rewriting
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    
-    # Articles routing
-    RewriteRule ^articles/?$ /articles.php [L,QSA]
-    RewriteRule ^articles/([a-z0-9-]+)/?$ /articles.php?slug=$1 [L,QSA]
+RewriteEngine On
 
-    # CV
-    RewriteRule ^cv/?$ /cv.php [L]
+RewriteCond %{HTTP_HOST} !=nicograef.com [OR]
+RewriteCond %{REQUEST_SCHEME}:%{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://nicograef.com%{REQUEST_URI} [R=301,L]
 
-    # Sitemap
-    RewriteRule ^sitemap\.xml$ /sitemap.php [L]
+# Only a client's own request is refused; index.php, cv.php and the error page arrive by subrequest or internal redirect.
+RewriteCond %{IS_SUBREQ} false
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule \.php(/|$) - [R=404,L]
+RewriteRule ^(content|lib|templates)(/|$) - [R=404,L]
 
-    # Block direct access to .php files — only pretty routes are public
-    # REDIRECT_STATUS is set on the ErrorDocument redirect, which must reach 404.php.
-    RewriteCond %{IS_SUBREQ} false
-    RewriteCond %{ENV:REDIRECT_STATUS} ^$
-    RewriteCond %{THE_REQUEST} \s/+[^\s]+\.php[\s?]
-    RewriteRule \.php$ - [R=404,L]
-</IfModule>
+RewriteRule ^cv/?$ /cv.php [L]
 
-# Security: Protect internal folders
-<IfModule mod_rewrite.c>
-    # Block direct access to content folder
-    RewriteRule ^content/ - [F,L]
+Header always set Strict-Transport-Security "max-age=63072000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
-    # Block direct access to PHP helpers
-    RewriteRule ^lib/ - [F,L]
-
-    # Block direct access to templates
-    RewriteRule ^templates/ - [F,L]
-
-    # Block direct access to vendor PHP (static assets in vendor still allowed)
-    RewriteRule ^vendor/.*\.php$ - [F,L]
-</IfModule>
-
-# Security: Prevent direct access to Markdown files
-<FilesMatch "\.md$">
-    Order allow,deny
-    Deny from all
+<FilesMatch "\.php$">
+    Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+<FilesMatch "\.(jpg|png|webp)$">
+    Header set Cache-Control "public, max-age=3600"
+</FilesMatch>
+# asset() puts a content hash into every stylesheet and script URL; a font file never changes under its name.
+<FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>
 
-# Enable compression
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml application/xml
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/xml
 </IfModule>
-
 <IfModule mod_brotli.c>
-    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml application/xml
-</IfModule>
-
-# Cache-Control headers for static assets
-<IfModule mod_headers.c>
-    # Images
-    <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico)$">
-        Header set Cache-Control "public, max-age=2592000, immutable"
-    </FilesMatch>
-    
-    # Fonts
-    <FilesMatch "\.(ttf|woff|woff2|eot)$">
-        Header set Cache-Control "public, max-age=2592000, immutable"
-    </FilesMatch>
-    
-    # CSS and JavaScript — safe to cache long/immutable because layout.php
-    # appends a content-hash ?v= query (see asset() in lib/render.php), so the
-    # URL changes whenever the file does and a stale copy is never reused.
-    <FilesMatch "\.(css|js)$">
-        Header set Cache-Control "public, max-age=31536000, immutable"
-    </FilesMatch>
-    
-    # HTML files (no cache)
-    <FilesMatch "\.(html|php)$">
-        Header set Cache-Control "no-cache, must-revalidate"
-    </FilesMatch>
+    AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/xml
 </IfModule>
