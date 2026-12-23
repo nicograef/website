@@ -97,11 +97,12 @@ jobs:
             "$DEPLOY_HOST" "$DEPLOY_USER" > ~/.ssh/config
 
       # The empty target path below is only safe while rrsync confines the key to the docroot.
+      # The marker decides, not the exit status: rrsync answers a bare `true` with 0.
       - name: Assert deploy key is confined
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
-          if ssh "$DEPLOY_HOST" true 2>/dev/null; then
+          if ssh "$DEPLOY_HOST" echo shell-open 2>/dev/null | grep -qx shell-open; then
             echo "::error::deploy key can run shell commands; refusing to deploy"
             exit 1
           fi
